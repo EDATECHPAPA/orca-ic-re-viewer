@@ -1,0 +1,16 @@
+{
+  "name": "ic-re-wgpu",
+  "type": "module",
+  "description": "WebGPU/WebGL2 multi-layer image and DeepZoom tile renderer for orca-ic-re-viewer",
+  "version": "0.1.0",
+  "files": [
+    "ic_re_wgpu_bg.wasm",
+    "ic_re_wgpu.js",
+    "ic_re_wgpu.d.ts"
+  ],
+  "main": "ic_re_wgpu.js",
+  "types": "ic_re_wgpu.d.ts",
+  "sideEffects": [
+    "./snippets/*"
+  ]
+}

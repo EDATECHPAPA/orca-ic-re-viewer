@@ -1,0 +1,223 @@
+{
+  "schemaVersion": "1.0",
+  "stackName": "Demo Chip (POLY/M1/VIA1/M2)",
+  "pixelSizeUm": 0.05,
+  "annotations": [
+    {
+      "id": "dev_inv_0",
+      "kind": "device",
+      "label": "INV_X1",
+      "layerId": "POLY",
+      "net": "DATA_0",
+      "color": "#38bdf8",
+      "confidence": 0.98,
+      "source": "manual",
+      "x": 120,
+      "y": 140,
+      "width": 200,
+      "height": 140,
+      "notes": "Input inverter cell (row 0)"
+    },
+    {
+      "id": "dev_nand_0",
+      "kind": "device",
+      "label": "NAND2_X1",
+      "layerId": "POLY",
+      "net": "CLK",
+      "color": "#38bdf8",
+      "confidence": 0.95,
+      "source": "unet",
+      "x": 360,
+      "y": 140,
+      "width": 220,
+      "height": 140,
+      "notes": "Gated clock NAND cell"
+    },
+    {
+      "id": "dev_dff_0",
+      "kind": "device",
+      "label": "DFF_Q0",
+      "layerId": "POLY",
+      "net": "CLK",
+      "color": "#38bdf8",
+      "confidence": 0.93,
+      "source": "unet",
+      "x": 400,
+      "y": 400,
+      "width": 220,
+      "height": 150,
+      "notes": "Scan flip-flop stage 0"
+    },
+    {
+      "id": "via_vdd_0",
+      "kind": "via",
+      "label": "V1_VDD_0",
+      "layerId": "VIA1",
+      "net": "VDD",
+      "color": "#facc15",
+      "confidence": 0.99,
+      "source": "manual",
+      "x": 107,
+      "y": 123
+    },
+    {
+      "id": "via_vdd_1",
+      "kind": "via",
+      "label": "V1_VDD_1",
+      "layerId": "VIA1",
+      "net": "VDD",
+      "color": "#facc15",
+      "confidence": 0.99,
+      "source": "manual",
+      "x": 107,
+      "y": 383
+    },
+    {
+      "id": "via_clk_0",
+      "kind": "via",
+      "label": "V1_CLK_0",
+      "layerId": "VIA1",
+      "net": "CLK",
+      "color": "#facc15",
+      "confidence": 0.97,
+      "source": "klayout",
+      "x": 423,
+      "y": 247
+    },
+    {
+      "id": "via_clk_1",
+      "kind": "via",
+      "label": "V1_CLK_1",
+      "layerId": "VIA1",
+      "net": "CLK",
+      "color": "#facc15",
+      "confidence": 0.96,
+      "source": "klayout",
+      "x": 423,
+      "y": 477
+    },
+    {
+      "id": "via_data_0",
+      "kind": "via",
+      "label": "V1_DATA_0",
+      "layerId": "VIA1",
+      "net": "DATA_0",
+      "color": "#facc15",
+      "confidence": 0.92,
+      "source": "unet",
+      "x": 250,
+      "y": 217
+    },
+    {
+      "id": "wire_clk_spine",
+      "kind": "wire",
+      "label": "M2_CLK_SPINE",
+      "layerId": "M2",
+      "net": "CLK",
+      "color": "#fb923c",
+      "confidence": 0.96,
+      "source": "manual",
+      "points": [
+        {
+          "x": 423,
+          "y": 110
+        },
+        {
+          "x": 423,
+          "y": 477
+        },
+        {
+          "x": 738,
+          "y": 477
+        }
+      ]
+    },
+    {
+      "id": "wire_data_bus",
+      "kind": "wire",
+      "label": "M1_DATA_0",
+      "layerId": "M1",
+      "net": "DATA_0",
+      "color": "#4ade80",
+      "confidence": 0.94,
+      "source": "manual",
+      "points": [
+        {
+          "x": 160,
+          "y": 217
+        },
+        {
+          "x": 250,
+          "y": 217
+        },
+        {
+          "x": 420,
+          "y": 217
+        }
+      ]
+    },
+    {
+      "id": "wire_vdd_trunk",
+      "kind": "wire",
+      "label": "M2_VDD_TRUNK",
+      "layerId": "M2",
+      "net": "VDD",
+      "color": "#a78bfa",
+      "confidence": 0.99,
+      "source": "manual",
+      "points": [
+        {
+          "x": 107,
+          "y": 80
+        },
+        {
+          "x": 107,
+          "y": 900
+        }
+      ]
+    }
+  ],
+  "nets": [
+    {
+      "id": "net_vdd",
+      "name": "VDD",
+      "color": "#a78bfa",
+      "kind": "power",
+      "annotationIds": [
+        "via_vdd_0",
+        "via_vdd_1",
+        "wire_vdd_trunk"
+      ],
+      "notes": "Primary 1.8V supply rail"
+    },
+    {
+      "id": "net_clk",
+      "name": "CLK",
+      "color": "#fb923c",
+      "kind": "clock",
+      "annotationIds": [
+        "dev_nand_0",
+        "dev_dff_0",
+        "via_clk_0",
+        "via_clk_1",
+        "wire_clk_spine"
+      ],
+      "notes": "Main core clock tree spine"
+    },
+    {
+      "id": "net_data_0",
+      "name": "DATA_0",
+      "color": "#4ade80",
+      "kind": "signal",
+      "annotationIds": [
+        "dev_inv_0",
+        "via_data_0",
+        "wire_data_bus"
+      ],
+      "notes": "Stage-0 datapath signal"
+    }
+  ],
+  "metadata": {
+    "source": "generate_demo_chip.py"
+  }
+}

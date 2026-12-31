@@ -1,0 +1,19 @@
+{
+  "name": "orca-ic-re-viewer",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Standalone Orca plugin for multi-layer IC reverse-engineering stack inspection (*.re.json) with Rust/WASM wgpu (WebGPU/WebGL2) renderer and AI/bot CLI.",
+  "type": "module",
+  "bin": {
+    "icre": "./scripts/icre.mjs"
+  },
+  "scripts": {
+    "cli": "node ./scripts/icre.mjs",
+    "validate": "orca plugin validate .",
+    "check": "orca plugin check .",
+    "test": "orca plugin test ."
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

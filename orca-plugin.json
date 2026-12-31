@@ -1,0 +1,43 @@
+{
+  "manifestVersion": 2,
+  "id": "orca-ic-re-viewer",
+  "name": "IC RE Viewer",
+  "version": "0.1.0",
+  "description": "Multi-layer IC reverse-engineering stack viewer and annotator (*.re.json) with Rust/WASM wgpu (WebGPU + WebGL2 fallback) DeepZoom renderer, ruler, cross-probe, sidebar panel, and AI CLI.",
+  "engines": {
+    "orca": ">=1.4.248"
+  },
+  "execution": "trusted-worker",
+  "pluginApi": 1,
+  "main": "panel/worker.ts",
+  "contributes": {
+    "panels": [
+      {
+        "id": "ic-re-viewer-panel",
+        "title": "IC RE Viewer",
+        "icon": "layers",
+        "entry": "panel/panel.tsx",
+        "ui": "components"
+      }
+    ],
+    "customEditors": [
+      {
+        "id": "orca-ic-re-viewer",
+        "title": "IC RE Viewer",
+        "extensions": [
+          ".re.json"
+        ],
+        "entry": "editor/main.ts",
+        "frame": "isolated"
+      }
+    ]
+  },
+  "capabilities": [
+    {
+      "kind": "workspace:read"
+    },
+    {
+      "kind": "workspace:write"
+    }
+  ]
+}

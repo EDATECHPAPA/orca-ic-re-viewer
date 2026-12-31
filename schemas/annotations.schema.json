@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.orca-ic-re-viewer/schemas/annotations.schema.json",
+  "title": "IC RE Annotations (annotations.json)",
+  "description": "Standalone companion annotations and nets file exported/imported by the IC RE Viewer and AI detection pipelines.",
+  "type": "object",
+  "required": ["schemaVersion", "annotations", "nets"],
+  "additionalProperties": true,
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "const": "1.0"
+    },
+    "stackName": {
+      "type": "string"
+    },
+    "pixelSizeUm": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "annotations": {
+      "type": "array",
+      "items": { "$ref": "./stack.re.schema.json#/$defs/annotation" }
+    },
+    "nets": {
+      "type": "array",
+      "items": { "$ref": "./stack.re.schema.json#/$defs/net" }
+    },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": true
+    }
+  }
+}
